@@ -1,6 +1,5 @@
 provider "aws" {
-  version = "~>5.0"
-  region = var.aws_region
+  region  = var.aws_region
 }
 
 # IAM Role for Lambda
@@ -10,10 +9,10 @@ resource "aws_iam_role" "lambda_exec_role" {
   assume_role_policy = jsonencode({
     Version = "2012-10-17",
     Statement = [{
-      Action = "sts:AssumeRole",
+      Action    = "sts:AssumeRole",
       Principal = { Service = "lambda.amazonaws.com" },
-      Effect = "Allow",
-      Sid    = ""
+      Effect    = "Allow",
+      Sid       = ""
     }]
   })
 }
@@ -25,8 +24,8 @@ resource "aws_iam_role_policy_attachment" "lambda_basic" {
 }
 
 #resource "aws_iam_role_policy_attachment" "lambda_sqs" {
- # role       = aws_iam_role.lambda_exec_role.name
-  #policy_arn = "arn:aws:iam::aws:policy/AWSLambdaSQSFullAccess"
+# role       = aws_iam_role.lambda_exec_role.name
+#policy_arn = "arn:aws:iam::aws:policy/AWSLambdaSQSFullAccess"
 #}
 
 resource "aws_iam_role_policy" "lambda_sqs_send" {
@@ -122,7 +121,7 @@ resource "null_resource" "zip_lambda_b" {
 
 # Lambda A
 resource "aws_lambda_function" "lambda_a" {
-    depends_on = [
+  depends_on = [
     null_resource.zip_lambda_a,
     aws_iam_role.lambda_exec_role,
     aws_iam_role_policy.lambda_s3_read,

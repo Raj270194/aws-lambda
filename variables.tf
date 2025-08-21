@@ -16,8 +16,8 @@ variable "bucket_name" {
   default     = "my-lambda-trigger-bucket-20250821"
 }
 
-variable "dynamodb_table_name"{
-   description = "Unique name for the DynamoDB"
-   type        = string
-   default     = "data_table21"
+variable "dynamodb_table_name" {
+  description = "Unique name for the DynamoDB"
+  type        = string
+  default     = "data_table21"
 }
