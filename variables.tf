@@ -10,7 +10,7 @@ variable "alarm_email" {
   default     = "shekarr094@gmail.com"
 }
 
-variable "bucket_name" {
+variable "s3_bucket_name" {
   description = "Unique name for the S3 bucket"
   type        = string
   default     = "my-lambda-trigger-bucket-20250821"
